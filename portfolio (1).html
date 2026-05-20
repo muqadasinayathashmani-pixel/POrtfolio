@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muqadas Inayat | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+  scroll-behavior:smooth;
+}
+
+body{
+  background:#08111f;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* ========== NAVBAR ========== */
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 8%;
+  background:rgba(10,15,30,0.95);
+  backdrop-filter:blur(10px);
+  position:fixed;
+  width:100%;
+  top:0;
+  z-index:1000;
+  border-bottom:1px solid #1e293b;
+}
+
+.logo{
+  font-size:28px;
+  font-weight:700;
+  color:#38bdf8;
+  letter-spacing:1px;
+}
+
+.navbar ul{
+  display:flex;
+  gap:30px;
+  list-style:none;
+}
+
+.navbar ul li a{
+  text-decoration:none;
+  color:white;
+  font-size:16px;
+  transition:0.3s;
+  position:relative;
+}
+
+.navbar ul li a:hover{
+  color:#38bdf8;
+}
+
+.navbar ul li a::after{
+  content:'';
+  position:absolute;
+  left:0;
+  bottom:-5px;
+  width:0%;
+  height:2px;
+  background:#38bdf8;
+  transition:0.3s;
+}
+
+.navbar ul li a:hover::after{
+  width:100%;
+}
+
+/* Hamburger Menu */
+.hamburger{
+  display:none;
+  flex-direction:column;
+  cursor:pointer;
+  gap:5px;
+}
+
+.hamburger span{
+  width:25px;
+  height:3px;
+  background:#38bdf8;
+  border-radius:3px;
+  transition:0.3s;
+}
+
+/* ========== HERO ========== */
+.hero{
+  min-height:100vh;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:130px 8% 80px;
+  gap:50px;
+  background:linear-gradient(135deg,#08111f,#111827);
+}
+
+.hero-text{
+  width:55%;
+  animation:slideLeft 1.2s ease;
+}
+
+.hero-text h3{
+  font-size:22px;
+  margin-bottom:10px;
+  color:#38bdf8;
+  font-weight:400;
+}
+
+.hero-text h1{
+  font-size:64px;
+  line-height:80px;
+  font-weight:700;
+}
+
+.hero-text h2{
+  font-size:28px;
+  margin:15px 0;
+  color:#94a3b8;
+  font-weight:500;
+}
+
+.hero-text p{
+  line-height:32px;
+  color:#cbd5e1;
+  margin-bottom:30px;
+  font-size:16px;
+}
+
+.btn{
+  display:inline-block;
+  padding:14px 35px;
+  background:linear-gradient(90deg,#0ea5e9,#38bdf8);
+  color:white;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  text-decoration:none;
+  transition:0.3s;
+  font-family:'Poppins',sans-serif;
+  font-weight:500;
+  letter-spacing:0.5px;
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 25px rgba(56,189,248,0.4);
+}
+
+.hero-image{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  animation:slideRight 1.2s ease;
+}
+
+.hero-image img{
+  width:320px;
+  height:320px;
+  border-radius:50%;
+  border:6px solid #38bdf8;
+  box-shadow:0 0 40px rgba(56,189,248,0.5);
+  animation:float 4s ease-in-out infinite;
+  object-fit:cover;
+}
+
+/* Info Cards */
+.info-card{
+  margin-top:35px;
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.card{
+  background:#111827;
+  padding:20px 25px;
+  border-radius:15px;
+  border:1px solid #1e293b;
+  min-width:160px;
+  transition:0.4s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 0 20px rgba(56,189,248,0.3);
+  border-color:#38bdf8;
+}
+
+.card h4{
+  margin-bottom:8px;
+  color:#38bdf8;
+  font-size:15px;
+}
+
+.card p{
+  font-size:14px;
+  color:#cbd5e1;
+}
+
+/* ========== SECTIONS ========== */
+section{
+  padding:90px 8%;
+}
+
+.title{
+  text-align:center;
+  font-size:42px;
+  margin-bottom:55px;
+  color:#38bdf8;
+  font-weight:700;
+  position:relative;
+}
+
+.title::after{
+  content:'';
+  display:block;
+  width:70px;
+  height:4px;
+  background:linear-gradient(90deg,#0ea5e9,#38bdf8);
+  border-radius:5px;
+  margin:15px auto 0;
+}
+
+/* ========== ABOUT ========== */
+.about-container{
+  display:flex;
+  gap:30px;
+  flex-wrap:wrap;
+}
+
+.about-box{
+  flex:1;
+  min-width:250px;
+  background:#111827;
+  padding:40px;
+  border-radius:20px;
+  border:1px solid #1e293b;
+  transition:0.4s;
+  line-height:1.8;
+}
+
+.about-box:hover{
+  transform:scale(1.02);
+  border-color:#38bdf8;
+  box-shadow:0 0 20px rgba(56,189,248,0.15);
+}
+
+.about-box h2{
+  color:#38bdf8;
+  margin-bottom:15px;
+  font-size:22px;
+}
+
+.about-box p{
+  color:#cbd5e1;
+  font-size:15px;
+  line-height:1.9;
+}
+
+/* ========== EDUCATION / TIMELINE ========== */
+.timeline{
+  position:relative;
+  max-width:900px;
+  margin:auto;
+}
+
+.timeline::after{
+  content:'';
+  position:absolute;
+  width:4px;
+  background:linear-gradient(180deg,#0ea5e9,#38bdf8);
+  top:0;
+  bottom:0;
+  left:50%;
+  margin-left:-2px;
+  border-radius:5px;
+}
+
+.tl-container{
+  padding:15px 40px;
+  position:relative;
+  width:50%;
+}
+
+.tl-container.left{
+  left:0;
+  text-align:right;
+}
+
+.tl-container.right{
+  left:50%;
+  text-align:left;
+}
+
+.tl-container::before{
+  content:'';
+  position:absolute;
+  width:18px;
+  height:18px;
+  background:#38bdf8;
+  border-radius:50%;
+  top:28px;
+  right:-9px;
+  z-index:1;
+  box-shadow:0 0 10px #38bdf8;
+}
+
+.tl-container.right::before{
+  left:-9px;
+  right:auto;
+}
+
+.content{
+  background:#111827;
+  padding:25px 30px;
+  border-radius:15px;
+  border:1px solid #1e293b;
+  transition:0.4s;
+}
+
+.content:hover{
+  transform:scale(1.04);
+  border-color:#38bdf8;
+  box-shadow:0 0 15px rgba(56,189,248,0.2);
+}
+
+.content h3{
+  color:#38bdf8;
+  margin-bottom:8px;
+  font-size:18px;
+}
+
+.content p{
+  color:#cbd5e1;
+  font-size:14px;
+}
+
+/* ========== SKILLS ========== */
+.skills-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+
+.skill{
+  background:#111827;
+  padding:25px;
+  border-radius:18px;
+  border:1px solid #1e293b;
+  position:relative;
+  overflow:hidden;
+  transition:0.4s ease;
+}
+
+.skill:hover{
+  transform:translateY(-8px) scale(1.02);
+  border-color:#38bdf8;
+  box-shadow:0 0 20px rgba(56,189,248,0.25);
+}
+
+.skill::before{
+  content:"";
+  position:absolute;
+  top:-50%;
+  left:-120%;
+  width:60%;
+  height:220%;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,0.1),transparent);
+  transform:rotate(25deg);
+  animation:shine 4s linear infinite;
+}
+
+.skill h3{
+  margin-bottom:12px;
+  color:white;
+  font-size:18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.skill h3 span{
+  font-size:14px;
+  color:#38bdf8;
+  font-weight:500;
+}
+
+.bar{
+  height:10px;
+  background:#1e293b;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.fill{
+  height:100%;
+  background:linear-gradient(90deg,#0ea5e9,#38bdf8,#7dd3fc);
+  width:0;
+  border-radius:20px;
+  transition:width 1.5s ease;
+  position:relative;
+}
+
+.fill::after{
+  content:"";
+  position:absolute;
+  right:0;
+  top:0;
+  width:20px;
+  height:100%;
+  background:rgba(255,255,255,0.5);
+  filter:blur(6px);
+}
+
+/* ========== PROJECTS ========== */
+#projects{
+  padding:90px 8%;
+}
+
+.projects-title{
+  text-align:center;
+  font-size:42px;
+  margin-bottom:55px;
+  color:#38bdf8;
+  font-weight:700;
+  position:relative;
+}
+
+.projects-title::after{
+  content:'';
+  display:block;
+  width:70px;
+  height:4px;
+  background:linear-gradient(90deg,#0ea5e9,#38bdf8);
+  border-radius:5px;
+  margin:15px auto 0;
+}
+
+.videos-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:30px;
+}
+
+.videobox{
+  background:#111827;
+  border-radius:20px;
+  overflow:hidden;
+  position:relative;
+  border:1px solid #1e293b;
+  transition:0.4s ease;
+  box-shadow:0 0 10px rgba(56,189,248,0.06);
+}
+
+.videobox:hover{
+  transform:translateY(-10px) scale(1.02);
+  border-color:#38bdf8;
+  box-shadow:0 0 25px rgba(56,189,248,0.3);
+}
+
+.videobox::before{
+  content:"";
+  position:absolute;
+  top:-50%;
+  left:-120%;
+  width:60%;
+  height:220%;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,0.1),transparent);
+  transform:rotate(25deg);
+  animation:shine 4s linear infinite;
+  z-index:1;
+  pointer-events:none;
+}
+
+.videobox h3{
+  color:white;
+  text-align:center;
+  padding:16px;
+  font-size:18px;
+  letter-spacing:0.5px;
+}
+
+.videobox video{
+  width:100%;
+  height:260px;
+  object-fit:contain;
+  display:block;
+  background:#000;
+}
+
+/* ========== CONTACT ========== */
+.contact{
+  text-align:center;
+  background:#0a0f1e;
+}
+
+.contact form{
+  max-width:700px;
+  margin:auto;
+  text-align:left;
+}
+
+.input-box{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.input-box input{
+  flex:1;
+  min-width:200px;
+}
+
+.contact input,
+.contact textarea{
+  width:100%;
+  padding:15px 18px;
+  margin:12px 0;
+  background:#111827;
+  border:1px solid #1e293b;
+  outline:none;
+  border-radius:10px;
+  color:white;
+  font-family:'Poppins',sans-serif;
+  font-size:15px;
+  transition:0.3s;
+}
+
+.contact input:focus,
+.contact textarea:focus{
+  border-color:#38bdf8;
+  box-shadow:0 0 10px rgba(56,189,248,0.15);
+}
+
+.contact textarea{
+  height:180px;
+  resize:vertical;
+}
+
+.contact input[type="submit"]{
+  background:linear-gradient(90deg,#0ea5e9,#38bdf8);
+  color:white;
+  border:none;
+  cursor:pointer;
+  font-weight:600;
+  font-size:16px;
+  border-radius:30px;
+  padding:15px 40px;
+  width:auto;
+  margin-top:5px;
+  transition:0.3s;
+  letter-spacing:0.5px;
+}
+
+.contact input[type="submit"]:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 25px rgba(56,189,248,0.4);
+}
+
+/* ========== FOOTER ========== */
+.footer{
+  background:#020617;
+  text-align:center;
+  padding:25px;
+  color:#94a3b8;
+  font-size:14px;
+  border-top:1px solid #1e293b;
+}
+
+.footer span{
+  color:#38bdf8;
+}
+
+/* ========== SCROLL ANIMATION ========== */
+.hidden{
+  opacity:0;
+  transform:translateY(60px);
+  transition:0.8s ease;
+}
+
+.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ========== KEYFRAMES ========== */
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-18px);}
+  100%{transform:translateY(0);}
+}
+
+@keyframes slideLeft{
+  from{opacity:0;transform:translateX(-80px);}
+  to{opacity:1;transform:translateX(0);}
+}
+
+@keyframes slideRight{
+  from{opacity:0;transform:translateX(80px);}
+  to{opacity:1;transform:translateX(0);}
+}
+
+@keyframes shine{
+  0%{left:-120%;}
+  100%{left:180%;}
+}
+
+/* ========== RESPONSIVE ========== */
+
+/* Tablet */
+@media(max-width:992px){
+  .navbar{
+    padding:18px 5%;
+  }
+  .hero{
+    padding:120px 5% 70px;
+    gap:30px;
+  }
+  .hero-text h1{
+    font-size:50px;
+    line-height:65px;
+  }
+  .hero-text h2{
+    font-size:24px;
+  }
+}
+
+/* Mobile Large */
+@media(max-width:768px){
+
+  /* Navbar */
+  .navbar{
+    padding:15px 5%;
+    flex-wrap:wrap;
+    position:relative;
+  }
+
+  .nav-menu{
+    display:none;
+    width:100%;
+    flex-direction:column;
+    gap:0;
+    padding-top:10px;
+    border-top:1px solid #1e293b;
+    margin-top:10px;
+  }
+
+  .nav-menu.open{
+    display:flex;
+  }
+
+  .nav-menu li{
+    padding:12px 0;
+    border-bottom:1px solid #1e293b;
+    text-align:center;
+  }
+
+  .hamburger{
+    display:flex;
+  }
+
+  /* Hero */
+  .hero{
+    flex-direction:column;
+    text-align:center;
+    padding:100px 5% 60px;
+    gap:40px;
+  }
+
+  .hero-text{
+    width:100%;
+  }
+
+  .hero-text h1{
+    font-size:44px;
+    line-height:58px;
+  }
+
+  .hero-text h2{
+    font-size:22px;
+  }
+
+  .hero-image img{
+    width:240px;
+    height:240px;
+  }
+
+  .info-card{
+    justify-content:center;
+  }
+
+  /* Timeline */
+  .timeline::after{
+    left:20px;
+  }
+
+  .tl-container{
+    width:100%;
+    padding-left:55px;
+    padding-right:15px;
+    text-align:left;
+  }
+
+  .tl-container.left,
+  .tl-container.right{
+    left:0;
+    text-align:left;
+  }
+
+  .tl-container::before,
+  .tl-container.right::before{
+    left:11px;
+    right:auto;
+    top:22px;
+  }
+
+  /* About */
+  .about-box{
+    padding:25px;
+  }
+
+  /* Projects */
+  .videobox video{
+    height:220px;
+  }
+
+  /* Contact */
+  .input-box{
+    flex-direction:column;
+    gap:0;
+  }
+
+  .contact form{
+    padding:0 5px;
+  }
+}
+
+/* Mobile Small */
+@media(max-width:480px){
+
+  .logo{
+    font-size:24px;
+  }
+
+  .hero-text h1{
+    font-size:36px;
+    line-height:50px;
+  }
+
+  .hero-text h2{
+    font-size:18px;
+  }
+
+  .hero-text p{
+    font-size:14px;
+  }
+
+  .hero-image img{
+    width:200px;
+    height:200px;
+  }
+
+  .title, .projects-title{
+    font-size:32px;
+  }
+
+  section{
+    padding:70px 5%;
+  }
+
+  #projects{
+    padding:70px 5%;
+  }
+
+  .card{
+    width:100%;
+  }
+
+  .videobox h3{
+    font-size:16px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<div class="navbar">
+  <div class="logo">Muqadas</div>
+
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <ul class="nav-menu" id="navMenu">
+    <li><a href="#home" onclick="closeMenu()">Home</a></li>
+    <li><a href="#about" onclick="closeMenu()">About</a></li>
+    <li><a href="#education" onclick="closeMenu()">Education</a></li>
+    <li><a href="#skills" onclick="closeMenu()">Skills</a></li>
+    <li><a href="#projects" onclick="closeMenu()">Projects</a></li>
+    <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+  </ul>
+</div>
+
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="home">
+
+  <div class="hero-text">
+    <h3>Hello, I'm</h3>
+    <h1>Muqadas Inayat</h1>
+    <h2>Frontend Developer & Student</h2>
+
+    <p>
+      I create modern, responsive websites with advanced UI design,
+      smooth animations, and interactive layouts using HTML, CSS, and JavaScript.
+    </p>
+
+    <a href="#contact" class="btn">Hire Me</a>
+
+    <div class="info-card">
+      <div class="card">
+        <h4>Experience</h4>
+        <p>Frontend Projects</p>
+      </div>
+      <div class="card">
+        <h4>Education</h4>
+        <p>Bolan University Quetta</p>
+      </div>
+      <div class="card">
+        <h4>Goal</h4>
+        <p>Professional Career</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-image">
+    <img src="images/img.png" alt="Muqadas Inayat">
+  </div>
+
+</section>
+
+
+<!-- ========== ABOUT ========== -->
+<section id="about" class="hidden">
+
+  <h1 class="title">About Me</h1>
+
+  <div class="about-container">
+
+    <div class="about-box">
+      <h2>Who Am I?</h2>
+      <p>
+        I am a passionate frontend developer and student who loves building
+        modern, responsive user interfaces with clean layouts and smooth animations.
+        I enjoy turning creative ideas into real, working websites.
+      </p>
+    </div>
+
+    <div class="about-box">
+      <h2>My Vision</h2>
+      <p>
+        My goal is to continuously improve my technical skills, build
+        meaningful projects, and grow into a successful professional developer.
+        I believe in learning by doing and never stopping to grow.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ========== EDUCATION ========== -->
+<section id="education" class="hidden">
+
+  <h1 class="title">Education</h1>
+
+  <div class="timeline">
+
+    <div class="tl-container left">
+      <div class="content">
+        <h3>Matriculation</h3>
+        <p>M.D Public School</p>
+      </div>
+    </div>
+
+    <div class="tl-container right">
+      <div class="content">
+        <h3>Intermediate</h3>
+        <p>Govt Degree Girls College</p>
+      </div>
+    </div>
+
+    <div class="tl-container left">
+      <div class="content">
+        <h3>Graduation</h3>
+        <p>Benazir Bhutto Shaheed University</p>
+      </div>
+    </div>
+
+    <div class="tl-container right">
+      <div class="content">
+        <h3>Currently Studying</h3>
+        <p>Bolan University, Quetta</p>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ========== SKILLS ========== -->
+<section id="skills" class="hidden">
+
+  <h1 class="title">My Skills</h1>
+
+  <div class="skills-container">
+
+    <div class="skill">
+      <h3>HTML <span>95%</span></h3>
+      <div class="bar">
+        <div class="fill" data-width="95%"></div>
+      </div>
+    </div>
+
+    <div class="skill">
+      <h3>CSS <span>90%</span></h3>
+      <div class="bar">
+        <div class="fill" data-width="90%"></div>
+      </div>
+    </div>
+
+    <div class="skill">
+      <h3>JavaScript <span>80%</span></h3>
+      <div class="bar">
+        <div class="fill" data-width="80%"></div>
+      </div>
+    </div>
+
+    <div class="skill">
+      <h3>Responsive Design <span>85%</span></h3>
+      <div class="bar">
+        <div class="fill" data-width="85%"></div>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ========== PROJECTS ========== -->
+<section id="projects" class="hidden">
+
+  <h1 class="projects-title">My Projects</h1>
+
+  <div class="videos-container">
+
+    <div class="videobox">
+      <h3>Rock Paper Scissors Game</h3>
+      <video autoplay muted loop controls>
+        <source src="images/rock.mp4" type="video/mp4"/>
+      </video>
+    </div>
+
+    <div class="videobox">
+      <h3>Dice Roller App</h3>
+      <video autoplay muted loop controls>
+        <source src="images/dice.mp4" type="video/mp4"/>
+      </video>
+    </div>
+
+    <div class="videobox">
+      <h3>Countdown Timer</h3>
+      <video autoplay muted loop controls>
+        <source src="images/count.mp4" type="video/mp4"/>
+      </video>
+    </div>
+
+    <div class="videobox">
+      <h3>Digital Watch</h3>
+      <video autoplay muted loop controls>
+        <source src="images/watch.mp4" type="video/mp4"/>
+      </video>
+    </div>
+
+    <div class="videobox">
+      <h3>Calculator App</h3>
+      <video autoplay muted loop controls>
+        <source src="images/calculator.mp4" type="video/mp4"/>
+      </video>
+    </div>
+
+    <div class="videobox">
+      <h3>Counter Project</h3>
+      <video autoplay muted loop controls>
+        <source src="images/counter.mp4" type="video/mp4"/>
+      </video>
+    </div>
+
+    <div class="videobox">
+      <h3>To-Do List App</h3>
+      <video autoplay muted loop controls>
+        <source src="images/todo.mp4" type="video/mp4"/>
+      </video>
+    </div>
+
+    <div class="videobox">
+      <h3>Animated Border Effect</h3>
+      <video autoplay muted loop controls>
+        <source src="images/border.mp4" type="video/mp4"/>
+      </video>
+    </div>
+
+    <div class="videobox">
+      <h3>3D Box Animation</h3>
+      <video autoplay muted loop controls>
+        <source src="images/box.mp4" type="video/mp4"/>
+      </video>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ========== CONTACT ========== -->
+<section class="contact hidden" id="contact">
+
+  <h1 class="title">Contact Me</h1>
+<form 
+  action="https://formspree.io/f/xojbeqwy"
+  method="POST"
+>
+  <label>
+    Your email:
+    <input type="email" name="email">
+  </label>
+  <label>
+    Your message:
+    <textarea name="message"></textarea>
+  </label>
+  <!-- your other form fields go here -->
+  <button type="submit">Send</button>
+</form>
+</section>
+
+
+<!-- ========== FOOTER ========== -->
+<div class="footer">
+  &copy; 2026 Designed & Developed by <span>Muqadas Inayat</span>
+</div>
+
+
+<!-- ========== JAVASCRIPT ========== -->
+<script>
+
+// Hamburger Menu
+function toggleMenu(){
+  const menu = document.getElementById('navMenu');
+  menu.classList.toggle('open');
+}
+
+function closeMenu(){
+  const menu = document.getElementById('navMenu');
+  menu.classList.remove('open');
+}
+
+// Scroll Reveal
+const hiddenElements = document.querySelectorAll(".hidden");
+
+function revealOnScroll(){
+  hiddenElements.forEach(el => {
+    const position = el.getBoundingClientRect().top;
+    if(position < window.innerHeight - 80){
+      el.classList.add("show");
+    }
+  });
+}
+
+window.addEventListener("scroll", revealOnScroll);
+revealOnScroll(); // Run on load too
+
+
+// Skill Bars Animation
+const fills = document.querySelectorAll(".fill");
+let skillsAnimated = false;
+
+function animateSkills(){
+  const skillsSection = document.getElementById('skills');
+  if(!skillsSection) return;
+  const pos = skillsSection.getBoundingClientRect().top;
+  if(pos < window.innerHeight - 50 && !skillsAnimated){
+    skillsAnimated = true;
+    fills.forEach(fill => {
+      const width = fill.getAttribute("data-width");
+      fill.style.width = width;
+    });
+  }
+}
+
+window.addEventListener("scroll", animateSkills);
+animateSkills();
+
+
+// Contact Form
+document.getElementById("contactForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  alert("✅ Message Sent Successfully! I will get back to you soon.");
+  this.reset();
+});
+
+</script>
+
+</body>
+</html>
